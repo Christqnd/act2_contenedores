@@ -1,4 +1,6 @@
-# Act2 Contenedores
+# Aplicación de tres capas con Docker Compose: Quarkus + Angular + PostgreSQL
+
+Actividad 2 de la asignatura **Contenedores** del Máster en DevOps (UNIR). Su despliegue en Kubernetes está en [`act3_contenedores`](https://github.com/Christqnd/act3_contenedores).
 
 Este proyecto despliega una aplicación compuesta por tres servicios principales utilizando Docker:
 
@@ -70,3 +72,10 @@ Este script detiene y elimina los contenedores, y opcionalmente la red.
 
 ---
 
+## Construcción de las imágenes
+
+- **Backend:** el `Dockerfile` es **multi-etapa**: compila la API Quarkus con Maven dentro del contenedor y copia solo el resultado a una imagen OpenJDK 21. No hace falta compilar en local ni subir la carpeta `target/`.
+- **Base de datos:** imagen `postgres:17` con un `init.sql` que crea la tabla `products` y carga datos de ejemplo.
+- **Frontend:** imagen Node que instala las dependencias y sirve Angular con `ng serve`.
+
+Las credenciales de PostgreSQL de `docker-compose.yml` son de laboratorio; para cualquier otro uso, cámbialas o pásalas con variables de entorno.
